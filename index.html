@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Clasificador Perros vs Gatos</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff8c42;
+            --light-color: #f5f7fa;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .team-table th, .team-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .team-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .metrics-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .metric {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--dark-color);
+        }
+        
+        .confusion-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .matrix-cell {
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .true-positive {
+            background-color: var(--success-color);
+        }
+        
+        .false-positive {
+            background-color: var(--warning-color);
+        }
+        
+        .false-negative {
+            background-color: var(--warning-color);
+        }
+        
+        .true-negative {
+            background-color: var(--success-color);
+        }
+        
+        .matrix-label {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .limitations-list, .recommendations-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .limitations-list li, .recommendations-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .limitations-list li:before {
+            content: "⚠️";
+            margin-right: 10px;
+        }
+        
+        .recommendations-list li:before {
+            content: "✅";
+            margin-right: 10px;
+        }
+        
+        .interactive-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--secondary-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-area:hover {
+            background-color: rgba(107, 140, 188, 0.1);
+        }
+        
+        .prediction-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .dog-prediction {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+        
+        .cat-prediction {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 15px auto;
+            display: none;
+        }
+        
+        .github-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--dark-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .github-link:hover {
+            background-color: #1a252f;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Clasificador de Perros y Gatos</h1>
+            <p>Implementación de Regresión Logística para clasificación de imágenes</p>
+        </header>
+        
+        <section class="intro">
+            <p>Este proyecto implementa un modelo de clasificación binaria para distinguir entre imágenes de perros y gatos utilizando Regresión Logística de scikit-learn.</p>
+        </section>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>👥 Equipo de Trabajo</h3>
+                <table class="team-table">
+                    <thead>
+                        <tr>
+                            <th>Apellidos</th>
+                            <th>Aporte</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mamani Ccayacillea Emerson</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Cordova Sucapuca Jodi</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Lope Pari Juan Carlos</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Espinoza Nieto Oscar Ailthoon</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Barrios Morales Bruce Saul</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h3>🎯 Objetivo</h3>
+                <p>Desarrollar un clasificador binario capaz de identificar correctamente imágenes de perros (etiqueta 1) y gatos (etiqueta 0).</p>
+                
+                <h3 style="margin-top: 20px;">🛠️ Tecnologías Utilizadas</h3>
+                <ul>
+                    <li>TensorFlow y TensorFlow Datasets</li>
+                    <li>Scikit-learn para Regresión Logística</li>
+                    <li>Google Colab como entorno de ejecución</li>
+                    <li>PIL (Pillow) para procesamiento de imágenes</li>
+                    <li>Matplotlib y Seaborn para visualización</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Métricas de Rendimiento</h3>
+                <div class="metrics-container">
+                    <div class="metric">
+                        <div class="metric-value">58.24%</div>
+                        <div class="metric-label">Precisión (Accuracy)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">58.52%</div>
+                        <div class="metric-label">Precisión (Precision)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">55.86%</div>
+                        <div class="metric-label">Exhaustividad (Recall)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">56.74%</div>
+                        <div class="metric-label">Puntuación F1</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">📈 Matriz de Confusión</h3>
+                <div class="confusion-matrix">
+                    <div class="matrix-label">Real / Predicho</div>
+                    <div class="matrix-cell true-negative">Gato: 1436 correctos</div>
+                    <div class="matrix-cell false-positive">993 incorrectos</div>
+                    <div class="matrix-cell false-negative">1040 incorrectos</div>
+                    <div class="matrix-cell true-positive">Perro: 1274 correctos</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>⚙️ Metodología</h3>
+                <h4>Preprocesamiento de Datos</h4>
+                <ul>
+                    <li>Redimensionamiento a 64×64 píxeles</li>
+                    <li>Aplanamiento a vectores 1D de 12,288 características</li>
+                    <li>Normalización al rango [0, 1]</li>
+                </ul>
+                
+                <h4>Preparación de Datos</h4>
+                <ul>
+                    <li>23,262 imágenes en total</li>
+                    <li>División 80%/20% (18,609 entrenamiento, 4,653 prueba)</li>
+                    <li>Balance de clases aproximadamente equilibrado</li>
+                </ul>
+                
+                <h4>Modelado</h4>
+                <ul>
+                    <li>Algoritmo: Regresión Logística</li>
+                    <li>max_iter=5000 para asegurar convergencia</li>
+                    <li>12,288 características por imagen</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>⚠️ Limitaciones Identificadas</h3>
+                <ul class="limitations-list">
+                    <li>Arquitectura simplista: Regresión Logística no es óptima para datos de imagen complejos</li>
+                    <li>Pérdida de información espacial: El aplanamiento elimina relaciones contextuales entre píxeles</li>
+                    <li>Precisión limitada: 58.24% es insuficiente para aplicaciones prácticas</li>
+                    <li>Características no optimizadas: No se utilizan técnicas de extracción específicas para imágenes</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>🚀 Recomendaciones para Mejora</h3>
+                <ul class="recommendations-list">
+                    <li>Implementar Redes Neuronales Convolucionales (CNN) para preservar información espacial</li>
+                    <li>Aumento de datos (data augmentation) para mejorar generalización</li>
+                    <li>Transfer learning con modelos preentrenados (VGG, ResNet, etc.)</li>
+                    <li>Optimización de hiperparámetros del modelo</li>
+                    <li>Análisis de errores para identificar patrones de clasificación incorrecta</li>
+                </ul>
+            </div>
+        </div>
+        
+        <section class="interactive-section">
+            <h2>📚 Conclusión</h2>
+            <p>El proyecto demuestra un enfoque básico pero funcional para clasificación de imágenes, sirviendo como:</p>
+            <ul>
+                <li>Punto de partida para entender problemas de visión por computadora</li>
+                <li>Base comparativa para modelos más avanzados</li>
+                <li>Prototipo educativo para el flujo completo de ML</li>
+            </ul>
+            <p>Aunque la precisión es limitada, el proyecto establece una base sólida sobre la cual construir soluciones más sofisticadas utilizando arquitecturas de deep learning especializadas en procesamiento de imágenes.</p>
+            
+            <a href="https://github.com/73983748-cloud/regrecion-loguistica-de-perros-y-gatos" class="github-link" target="_blank">Ver Repositorio en GitHub</a>
+        </section>
+        
+        <footer>
+            <p>Proyecto de Ingenierías | Docente: Ing. Hugo Espetia Huamanga</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simulación de la función de predicción
+        function simulatePrediction(imageFile) {
+            // En un caso real, aquí enviaríamos la imagen al servidor para procesamiento
+            // Por ahora, simulamos una respuesta basada en el nombre del archivo o aleatoria
+            
+            const fileName = imageFile.name.toLowerCase();
+            let prediction;
+            
+            // Simulación simple basada en el nombre del archivo
+            if (fileName.includes('dog') || fileName.includes('perro')) {
+                prediction = 'PERRO';
+            } else if (fileName.includes('cat') || fileName.includes('gato')) {
+                prediction = 'CAT';
+            } else {
+                // Si no podemos determinar por el nombre, elegimos aleatoriamente
+                prediction = Math.random() > 0.5 ? 'PERRO' : 'GATO';
+            }
+            
+            return prediction;
+        }
+        
+        // Manejo de la subida de archivos
+        document.getElementById('uploadArea').addEventListener('click', function() {
+            document.getElementById('imageUpload').click();
+        });
+        
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Mostrar vista previa
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('imagePreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    
+                    // Simular predicción
+                    const prediction = simulatePrediction(file);
+                    const resultDiv = document.getElementById('predictionResult');
+                    
+                    if (prediction === 'PERRO') {
+                        resultDiv.textContent = 'El modelo predice que la imagen es un PERRO.';
+                        resultDiv.className = 'prediction-result dog-prediction';
+                    } else {
+                        resultDiv.textContent = 'El modelo predice que la imagen es un GATO.';
+                        resultDiv.className = 'prediction-result cat-prediction';
+                    }
+                    
+                    resultDiv.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Permitir arrastrar y soltar
+        const uploadArea = document.getElementById('uploadArea');
+        
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(107, 140, 188, 0.2)';
+        });
+        
+        uploadArea.addEventListener('dragleave', function() {
+            uploadArea.style.backgroundColor = '';
+        });
+        
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                document.getElementById('imageUpload').files = files;
+                const event = new Event('change');
+                document.getElementById('imageUpload').dispatchEvent(event);
+            }
+        });
+    </script>
+</body>
+</html>
